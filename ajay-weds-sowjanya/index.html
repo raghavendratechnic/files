@@ -1019,7 +1019,12 @@ html{scroll-behavior:smooth}
   document.querySelectorAll('#rsvp button').forEach(function(b){b.addEventListener('click',function(){choice=b.dataset.a;});});
   document.getElementById('rsvp').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('r-name').value.trim()||'Dear guest';
     this.hidden=true;var t=document.getElementById('thanks');t.hidden=false;
-    t.textContent=choice==='yes'?('Thank you, '+n+'! We can’t wait to see you.'):('Thank you, '+n+'. You will be missed.');if(choice==='yes')burst(18);});
+    t.textContent=choice==='yes'?('Thank you, '+n+'! We can’t wait to see you.'):('Thank you, '+n+'. You will be missed.');if(choice==='yes')burst(18);
+    var msg='RSVP for Ajay & Sowjanya wedding: '+n+(choice==='yes'?' is attending.':' cannot make it.');
+    var url='https://wa.me/919963598782?text='+encodeURIComponent(msg);
+    var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.className='btn';
+    a.textContent='Send reply on WhatsApp';a.style.cssText='display:block;margin-top:14px;font-family:var(--f-body);font-size:14px;text-decoration:none';
+    t.appendChild(a);window.open(url,'_blank','noopener');});
 })();
 </script>
 
